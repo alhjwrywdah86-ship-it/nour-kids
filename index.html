@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2E5BFF">
@@ -325,35 +326,60 @@ function errBox(lang,m){
   if(el)el.textContent=m;
 }
 /* ينطق الأجزاء بالترتيب مع وقفة قصيرة وإضاءة العنصر المنطوق */
+/* صوت الهاتف إن وُجد، وإلا صوت من الإنترنت، وكل منهما احتياط للآخر */
 function sayQ(parts,lang){
   note("");document.getElementById("en2").textContent="";
   stopAudio();
-  if(!("speechSynthesis" in window)){errBox(lang,lang==="ar"?"الجهاز لا يدعم النطق الصوتي.":"Speech is not supported.");return}
   var my=seq,k=0;
   var list=lang==="ar"?arV():enV();
   var v=list.length?list[vi%list.length]:null;
-  if(lang==="ar"){var vn=document.getElementById("vname");if(vn)vn.textContent=v?("الصوت: "+v.name):"لا يوجد صوت عربي مثبت في الجهاز";}
+  if(lang==="ar"){var vn=document.getElementById("vname");if(vn)vn.textContent=v?("الصوت: "+v.name):"الصوت: من الإنترنت";}
   function next(){
     if(my!==seq)return;
     if(k>=parts.length){nour.classList.remove("talk");return}
-    var p=parts[k++],el=p[1]?document.getElementById(p[1]):null,done=false,tm=null;
+    var p=parts[k++],el=p[1]?document.getElementById(p[1]):null,done=false,tm=null,tried={},cur=0;
+    function lit(){if(my!==seq)return;nour.classList.add("talk");if(el)el.classList.add("hl")}
     function fin(){
       if(done)return;done=true;clearTimeout(tm);
       if(el)el.classList.remove("hl");
+      nour.classList.remove("talk");
       if(my===seq)setTimeout(next,450);
     }
-    try{
-      var u=new SpeechSynthesisUtterance(p[0]);
-      u.lang=v?v.lang:(lang==="en"?"en-US":"ar-SA");
-      if(v)u.voice=v;
-      u.rate=.75;u.pitch=1.1;
-      u.onstart=function(){if(my!==seq)return;nour.classList.add("talk");if(el)el.classList.add("hl")};
-      u.onend=fin;
-      u.onerror=function(){if(my===seq)errBox(lang,lang==="ar"?"تعذّر النطق. تأكد من صوت الهاتف.":"Speech error. Check device voices.");fin()};
-      window._u=u;
-      tm=setTimeout(fin,2500+p[0].length*150);
-      speechSynthesis.speak(u);
-    }catch(e){errBox(lang,"تعذّر تشغيل النطق على هذا المتصفح.")}
+    function fail(){
+      if(my!==seq||done)return;
+      clearTimeout(tm);
+      if(!tried.net)net();else if(!tried.tts)tts();
+      else{errBox(lang,lang==="ar"?"تعذّر النطق. تأكد من الإنترنت وارفع صوت الوسائط.":"No sound. Check internet and media volume.");fin()}
+    }
+    function once(id){return function(){if(id===cur){cur++;fail()}}}
+    function net(){
+      tried.net=true;var id=++cur,bad=once(id);
+      try{
+        var au=new Audio("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang+"&q="+encodeURIComponent(p[0]));
+        window._au=au;
+        au.onplaying=function(){clearTimeout(tm);tm=setTimeout(fin,15000);lit()};
+        au.onended=fin;au.onerror=bad;
+        tm=setTimeout(function(){au.onplaying=null;au.pause();bad()},12000);
+        var pr=au.play();if(pr&&pr.catch)pr.catch(bad);
+      }catch(e){bad()}
+    }
+    function tts(){
+      tried.tts=true;var id=++cur,bad=once(id);
+      try{
+        var u=new SpeechSynthesisUtterance(p[0]);
+        u.lang=v?v.lang:(lang==="en"?"en-US":"ar-SA");
+        if(v)u.voice=v;
+        u.rate=.75;u.pitch=1.1;
+        var started=false;
+        u.onstart=function(){started=true;lit()};
+        u.onend=function(){if(started)fin();else bad()};
+        u.onerror=bad;
+        window._u=u;
+        tm=setTimeout(function(){if(started)fin();else bad()},3000+p[0].length*150);
+        speechSynthesis.speak(u);
+      }catch(e){bad()}
+    }
+    if(v)tts();else net();
   }
   setTimeout(next,120);
 }
