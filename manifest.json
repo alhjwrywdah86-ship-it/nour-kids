@@ -14,34 +14,28 @@
   "categories": ["education", "kids"],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icons/nour-kids-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-192.png",
+      "src": "icons/nour-kids-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/nour-kids-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
+      "src": "icons/nour-kids-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -49,19 +43,19 @@
       "name": "الحروف العربية",
       "short_name": "الحروف",
       "url": "./#letters",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons/nour-kids-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "القرآن الكريم",
       "short_name": "القرآن",
       "url": "./#quran",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons/nour-kids-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "اسأل نور",
       "short_name": "اسأل نور",
       "url": "./#ask",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "icons/nour-kids-icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
