@@ -82,10 +82,15 @@ header{text-align:center;padding:14px 0 4px}
 .bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .bg{background:#FFF6DA;border-radius:16px;padding:8px 2px;font-size:11px;font-weight:700;color:#14224D}
 .bg b{display:block;font-size:34px}
-.bg.lock{filter:grayscale(1);opacity:.35}
+.bg.lock{filter:grayscale(1);opacity:.55}
 .avs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .avs button{border:3px solid transparent;background:#EAF1FF;border-radius:50%;font-size:34px;width:60px;height:60px;cursor:pointer}
 .avs button.on{border-color:#FFC53D;background:#FFF6DA}
+.app{padding-top:40px}
+.hl{background:#FFE9A8;border-radius:16px;transform:scale(1.12);transition:transform .2s}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 42px);background:var(--bg);z-index:5}
+.stars{z-index:6}
+.gm button{border:3px solid #EAF1FF;border-radius:20px;background:#EAF1FF;font:inherit;font-size:52px;padding:8px 14px;min-width:88px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 56px);background:#14308F;color:#fff;border-radius:18px;padding:10px 18px;font-weight:800;font-size:17px;z-index:20;display:none;text-align:center}
 @media (prefers-reduced-motion:reduce){#nour,.mouth{animation:none!important}}
 </style>
@@ -114,18 +119,21 @@ header{text-align:center;padding:14px 0 4px}
 </header>
 <main class="grid">
 <button class="tile t1" data-w="0"><span class="e">📖</span>القرآن الكريم<small>جزء عمّ</small></button>
-<button class="tile t2" data-w="1"><span class="e">🔤</span>الحروف العربية<small>أ ب ت</small></button>
+<button class="tile t2" data-w="1"><span class="e">أ ب</span>الحروف العربية<small>أ ب ت</small></button>
 <button class="tile t3" data-w="2"><span class="e">🇬🇧</span>English ABC<small>A B C</small></button>
 <button class="tile t4" data-w="3"><span class="e">🔢</span>الحساب<small>+ − ×</small></button>
 <button class="tile t5" data-w="4"><span class="e">🐘</span>الحيوانات<small>صور وأصوات</small></button>
 <button class="tile t6" data-w="5"><span class="e">🤖</span>اسأل نور<small>المعلم الذكي</small></button>
+<button class="tile" style="background:#B5338A" id="gMatch"><span class="e">🧩</span>طابق الحرف<small>حرف وصورة</small></button>
+<button class="tile" style="background:#5B5BD6" id="gSound"><span class="e">👂</span>من صاحب الصوت؟<small>خمّن الحيوان</small></button>
+<button class="tile" style="background:#A86400;grid-column:1/-1" id="gDay"><span class="e">🎯</span>تحدي اليوم<small>5 أسئلة و10 نجوم إضافية</small></button>
 </main>
 <nav class="nav">
 <button data-n="إنجازاتي"><span class="e">⭐</span>إنجازاتي</button>
 <button data-n="ملفي"><span class="e">👦</span>ملفي</button>
 <button data-n="الوالدين"><span class="e">👨‍👩‍👧</span>للوالدين</button>
 </nav>
-<div style="text-align:center;margin-bottom:10px"><button class="opb" id="dgb" style="font-size:15px">🔧 اختبار الصوت · v6</button></div>
+<div style="display:none"><button class="opb" id="dgb" style="font-size:15px">🔧 اختبار الصوت · v6</button></div>
 <div style="text-align:center;font-size:12px;opacity:.8;margin-bottom:12px">© 2026 وضاح أحمد حسن الزليل للنشر الرقمي. جميع الحقوق محفوظة.<br><a href="privacy.html" style="color:inherit">سياسة الخصوصية</a></div>
 </div>
 <section class="world" id="world" aria-live="polite">
@@ -161,6 +169,9 @@ header{text-align:center;padding:14px 0 4px}
 <div class="E" id="mQ" style="font-size:54px;color:#E8700A"></div>
 <div class="row" id="mA" dir="ltr"></div>
 <div id="mF" aria-live="polite" style="font-size:22px;font-weight:800;margin-top:10px;min-height:32px"></div></div>
+<div class="card" style="margin-top:12px"><div style="font-weight:800;font-size:20px">تعلّم العدّ</div>
+<div id="nN" style="font-size:56px;font-weight:800;color:#E8700A">١</div><div id="nO" style="font-size:30px;min-height:80px;line-height:1.3">🍎</div><div class="Wd" id="nW" style="font-size:24px">تفاحة واحدة</div>
+<div class="agrid" id="ng"></div></div>
 <div class="row"><button class="back" id="mbk">رجوع للرئيسية</button></div>
 </section>
 <section class="lt" id="an">
@@ -175,6 +186,12 @@ header{text-align:center;padding:14px 0 4px}
 <div class="row" style="flex-wrap:wrap"><button class="back" id="d1">1) صافرة</button><button class="back" id="d2">2) صوت الهاتف</button><button class="back" id="d3">3) صوت Google</button><button class="back" id="d4">4) تلاوة</button></div>
 <pre id="dlog" dir="ltr" style="text-align:left;white-space:pre-wrap;font-size:13px;margin:10px 0 0"></pre></div>
 <div class="row"><button class="back" id="dbk">رجوع</button></div>
+</section>
+<section class="lt" id="gm">
+<div class="card gm"><h2 id="gmT" style="margin:0"></h2><div id="gmP" style="font-weight:700"></div><div class="L" id="gmQ" style="font-size:64px"></div>
+<div class="row" id="gmA" style="flex-wrap:wrap"></div><div id="gmF" aria-live="polite" style="font-size:22px;font-weight:800;margin-top:10px;min-height:32px"></div>
+<div class="row"><button class="back" id="gmS">🔊 استمع</button></div></div>
+<div class="row"><button class="back" id="gmB">رجوع للرئيسية</button></div>
 </section>
 <div id="toast" role="status"></div>
 <section class="lt" id="ach">
@@ -205,7 +222,7 @@ header{text-align:center;padding:14px 0 4px}
 <div id="tR" aria-live="polite" style="font-size:22px;font-weight:700;margin:8px 0;min-height:60px">أهلاً! أنا نور، اسألني عن حرف أو سورة أو حيوان أو مسألة حساب.</div>
 <input id="tI" type="text" placeholder="اكتب سؤالك لنور" style="width:100%;font:inherit;font-size:20px;padding:10px;border-radius:16px;border:2px solid #2E5BFF">
 <div class="row"><button class="back" id="tS">إرسال ➤</button><button class="back" id="tM" aria-label="تحدث">🎤</button></div>
-<div style="font-size:14px;margin-top:8px">أمثلة: كم يساوي 5+3 ؟ — علمني حرف الباء — أريد سورة الإخلاص — ما هو الأسد؟</div></div>
+<div class="row" id="ex" style="flex-wrap:wrap"><button class="opb">كم يساوي 5+3 ؟</button><button class="opb">علمني حرف الباء</button><button class="opb">أريد سورة الإخلاص</button><button class="opb">ما هو الأسد؟</button></div></div>
 <div class="row"><button class="back" id="tbk">رجوع للرئيسية</button></div>
 </section>
 </div>
@@ -265,7 +282,7 @@ function checkBadges(){
 }
 function greet(){
   var nm=S.name?("يا "+S.name):"يا بطل";
-  document.getElementById("hello").textContent="أهلاً "+nm+"! أنا نور، هيا نتعلم معاً";
+  document.getElementById("hello").textContent=S.av+" أهلاً "+nm+"! أنا نور، هيا نتعلم معاً";
 }
 greet();
 
@@ -284,8 +301,10 @@ var TT=[
 function ttsText(i){return "حَرْف "+TT[i][0]+". "+TT[i][1]}
 function arV(){var r=[];try{r=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("ar")===0})}catch(e){}return r}
 function enV(){var r=[];try{r=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("en")===0})}catch(e){}return r}
-var vi=0;try{vi=parseInt(localStorage.getItem("nv"))||0}catch(e){}
+var vi=0;var seq=0;try{vi=parseInt(localStorage.getItem("nv"))||0}catch(e){}
 function stopAudio(){
+  seq++;
+  document.querySelectorAll(".hl").forEach(function(x){x.classList.remove("hl")});
   try{if(window._au){window._au.pause();window._au=null}}catch(e){}
   try{speechSynthesis.cancel()}catch(e){}
   nour.classList.remove("talk");
@@ -301,62 +320,56 @@ function online(t,lang,done){
     window._au=au;
   }catch(e){if(done)done()}
 }
-function say(t,lang){
-  lang=lang||"ar";
-  var plain=t.replace(/[\u064B-\u0652]/g,"");
-  note("");
-  var e2=document.getElementById("en2");
-  if(e2)e2.textContent="";
-  stopAudio();
-
-  if(!("speechSynthesis" in window)){
-    var msg=lang==="ar"?"الجهاز لا يدعم النطق الصوتي.":"Speech synthesis is not supported.";
-    if(lang==="ar")note(msg);else if(e2)e2.textContent=msg;
-    return;
-  }
-
-  try{
-    var voices=speechSynthesis.getVoices()||[];
-    var list=voices.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(lang)===0});
-    var v=list.length?list[vi%list.length]:null;
-
-    if(lang==="ar"){
-      var vn=document.getElementById("vname");
-      if(vn)vn.textContent=v?("الصوت: "+v.name):"لا يوجد صوت عربي مثبت في الجهاز";
-    }
-
-    var u=new SpeechSynthesisUtterance(lang==="ar"?plain:t);
-    u.lang=v?v.lang:(lang==="en"?"en-US":"ar-SA");
-    if(v)u.voice=v;
-    u.rate=.85;u.pitch=1.1;
-
-    u.onstart=function(){nour.classList.add("talk")};
-    u.onend=function(){nour.classList.remove("talk")};
-    u.onerror=function(ev){
-      nour.classList.remove("talk");
-      var err=ev&&ev.error?(" ("+ev.error+")"):"";
-      if(lang==="ar")note("تعذّر نطق الحرف"+err+". افتح «اختبار الصوت · v6» واضغط (2) صوت الهاتف.");
-      else if(e2)e2.textContent="English TTS error"+err+". Check device voices.";
-    };
-
-    speechSynthesis.cancel();
-    setTimeout(function(){speechSynthesis.speak(u)},80);
-  }catch(e){
-    nour.classList.remove("talk");
-    if(lang==="ar")note("تعذّر تشغيل النطق على هذا المتصفح.");
-    else if(e2)e2.textContent="Unable to speak in this browser.";
-  }
+function errBox(lang,m){
+  var id=lang==="ar"?"vn":"en2",el=document.getElementById(id);
+  if(el)el.textContent=m;
 }
+/* ينطق الأجزاء بالترتيب مع وقفة قصيرة وإضاءة العنصر المنطوق */
+function sayQ(parts,lang){
+  note("");document.getElementById("en2").textContent="";
+  stopAudio();
+  if(!("speechSynthesis" in window)){errBox(lang,lang==="ar"?"الجهاز لا يدعم النطق الصوتي.":"Speech is not supported.");return}
+  var my=seq,k=0;
+  var list=lang==="ar"?arV():enV();
+  var v=list.length?list[vi%list.length]:null;
+  if(lang==="ar"){var vn=document.getElementById("vname");if(vn)vn.textContent=v?("الصوت: "+v.name):"لا يوجد صوت عربي مثبت في الجهاز";}
+  function next(){
+    if(my!==seq)return;
+    if(k>=parts.length){nour.classList.remove("talk");return}
+    var p=parts[k++],el=p[1]?document.getElementById(p[1]):null,done=false,tm=null;
+    function fin(){
+      if(done)return;done=true;clearTimeout(tm);
+      if(el)el.classList.remove("hl");
+      if(my===seq)setTimeout(next,450);
+    }
+    try{
+      var u=new SpeechSynthesisUtterance(p[0]);
+      u.lang=v?v.lang:(lang==="en"?"en-US":"ar-SA");
+      if(v)u.voice=v;
+      u.rate=.75;u.pitch=1.1;
+      u.onstart=function(){if(my!==seq)return;nour.classList.add("talk");if(el)el.classList.add("hl")};
+      u.onend=fin;
+      u.onerror=function(){if(my===seq)errBox(lang,lang==="ar"?"تعذّر النطق. تأكد من صوت الهاتف.":"Speech error. Check device voices.");fin()};
+      window._u=u;
+      tm=setTimeout(fin,2500+p[0].length*150);
+      speechSynthesis.speak(u);
+    }catch(e){errBox(lang,"تعذّر تشغيل النطق على هذا المتصفح.")}
+  }
+  setTimeout(next,120);
+}
+function say(t,lang){sayQ([[t]],lang||"ar")}
 function cycleVoice(){
   var l=arV();
   if(!l.length){note("لا يوجد صوت عربي في هاتفك. ثبّت «خدمات Google للكلام» ثم حمّل اللغة العربية.");return}
-  vi=(vi+1)%l.length;try{localStorage.setItem("nv",vi)}catch(e){}say(ttsText(ci));
+  vi=(vi+1)%l.length;try{localStorage.setItem("nv",vi)}catch(e){}sayL(ci);
 }
-function sayL(i){say(ttsText(i),"ar")}
+function sayL(i){sayQ([[TT[i][0],"lL"],[TT[i][1],"lW"]],"ar")}
+function sayE(i){sayQ([[EN[i][0],"eL"],[EN[i][1],"eW"]],"en")}
 
 /* التنقل بين الشاشات */
-var sections=["world","lt","qr","en","mt","an","dg","ach","pf","pr","tc"];
+var sections=["world","lt","qr","en","mt","an","gm","dg","ach","pf","pr","tc"];
 function hideAll(){
+  gk++;
   stopAudio();stopQ();
   home.classList.add("off");
   sections.forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove("on")});
@@ -367,7 +380,7 @@ function goHome(){
 function openSec(id){hideAll();document.getElementById(id).classList.add("on")}
 
 document.getElementById("hello").onclick=function(){say("أهلاً "+(S.name||"يا بطل")+"! أنا نور، هيا نتعلم معاً","ar")};
-document.querySelectorAll(".tile").forEach(function(b){
+document.querySelectorAll(".tile[data-w]").forEach(function(b){
   b.onclick=function(){
     var idx=b.dataset.w;
     if(idx==="0")openQr();
@@ -513,12 +526,12 @@ function pickE(i,sp){
   document.getElementById("eW").textContent=e[1];
   document.getElementById("en2").textContent="";
   Array.prototype.forEach.call(eg.children,function(c,j){c.classList.toggle("on",j===ei)});
-  if(sp){addStar(1);track("en",ei);say(e[0]+". "+e[1],"en")}
+  if(sp){addStar(1);track("en",ei);sayE(ei)}
 }
 function openEn(){openSec("en");pickE(ei,false)}
 document.getElementById("epr").onclick=function(){pickE(ei-1,true)};
 document.getElementById("enx").onclick=function(){pickE(ei+1,true)};
-document.getElementById("esp").onclick=function(){var e=EN[ei];say(e[0]+". "+e[1],"en")};
+document.getElementById("esp").onclick=function(){sayE(ei)};
 
 /* 4. الحساب */
 var op="+",ans=0;
@@ -560,6 +573,17 @@ function newQ(){
   });
 }
 function openMt(){openSec("mt");newQ()}
+var NM=[["واحد","تفاحة واحدة"],["اثنان","تفاحتان"],["ثلاثة","ثلاث تفاحات"],["أربعة","أربع تفاحات"],["خمسة","خمس تفاحات"],["ستة","ست تفاحات"],["سبعة","سبع تفاحات"],["ثمانية","ثماني تفاحات"],["تسعة","تسع تفاحات"],["عشرة","عشر تفاحات"]];
+NM.forEach(function(n,i){
+  var b=document.createElement("button"),d=(i+1).toLocaleString("ar-EG");b.textContent=d;
+  b.onclick=function(){
+    document.getElementById("nN").textContent=d;
+    document.getElementById("nO").textContent=new Array(i+2).join("🍎");
+    document.getElementById("nW").textContent=n[1];
+    sayQ([[n[0],"nN"],[n[1],"nW"]],"ar");
+  };
+  document.getElementById("ng").appendChild(b);
+});
 
 /* 5. الحيوانات */
 var AN=[
@@ -583,12 +607,12 @@ function pickA(i,sp){
   document.getElementById("aS").textContent="صوته: "+a[3];
   document.getElementById("aH").textContent="يعيش في: "+a[4];
   Array.prototype.forEach.call(ag.children,function(c,j){c.classList.toggle("on",j===ai)});
-  if(sp){addStar(1);track("an",ai);say(a[1]+". صوته "+a[3]+". يعيش في "+a[4],"ar")}
+  if(sp){addStar(1);track("an",ai);sayQ([[a[1],"aN"],["صوته "+a[3],"aS"],["يعيش في "+a[4],"aH"]],"ar")}
 }
 function openAn(){openSec("an");pickA(ai,false)}
 document.getElementById("apr").onclick=function(){pickA(ai-1,true)};
 document.getElementById("anx").onclick=function(){pickA(ai+1,true)};
-document.getElementById("asp").onclick=function(){var a=AN[ai];say(a[1]+". صوته "+a[3]+". يعيش في "+a[4],"ar")};
+document.getElementById("asp").onclick=function(){var a=AN[ai];sayQ([[a[1],"aN"],["صوته "+a[3],"aS"],["يعيش في "+a[4],"aH"]],"ar")};
 
 /* 6. اسأل نور (المعلم الذكي) */
 function openTc(){openSec("tc")}
@@ -623,6 +647,7 @@ document.getElementById("tS").onclick=function(){
   var inp=document.getElementById("tI");answerNour(inp.value);inp.value="";
 };
 document.getElementById("tI").onkeydown=function(e){if(e.key==="Enter")document.getElementById("tS").click()};
+document.querySelectorAll("#ex button").forEach(function(b){b.style.fontSize="16px";b.onclick=function(){answerNour(b.textContent)}});
 document.getElementById("tM").onclick=function(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){toast("المتصفح لا يدعم الإدخال الصوتي.");return}
@@ -631,6 +656,73 @@ document.getElementById("tM").onclick=function(){
   rec.onerror=function(){toast("تعذّر سماع الصوت، جرّب الكتابة.")};
   toast("تحدث الآن... 🎤");rec.start();
 };
+
+/* الألعاب */
+var gk=0,gMode="",gNum=0,gReplay=function(){};
+function mix(a){return a.slice().sort(function(){return Math.random()-.5})}
+function options(list,right){return mix([right].concat(mix(list.filter(function(x){return x!==right})).slice(0,2)))}
+function pickOne(l){return l[Math.floor(Math.random()*l.length)]}
+function animalSound(a){
+  var key=gk,fallback=function(){if(key===gk)say("من صوته "+a[3]+"؟","ar")};
+  stopAudio();
+  var au=new Audio("sounds/"+a[2].toLowerCase()+".mp3"),used=false;
+  au.onerror=function(){if(!used){used=true;fallback()}};
+  window._au=au;
+  var pr=au.play();if(pr&&pr.catch)pr.catch(function(){if(!used){used=true;fallback()}});
+}
+function question(){
+  var kind=gMode==="day"?["match","sound","math"][gNum%3]:gMode;
+  var q=document.getElementById("gmQ"),box=document.getElementById("gmA"),msg=document.getElementById("gmF"),hint=document.getElementById("gmP");
+  box.innerHTML="";msg.textContent="";
+  var opts,right,label;
+  if(kind==="match"){
+    right=pickOne(A);opts=options(A,right);label=function(x){return x[3]};
+    hint.textContent="أي صورة تبدأ بهذا الحرف؟";q.textContent=right[0];
+    var i=A.indexOf(right);gReplay=function(){sayQ([[TT[i][0],"gmQ"]],"ar")};
+  }else if(kind==="sound"){
+    right=pickOne(AN);opts=options(AN,right);label=function(x){return x[0]};
+    hint.textContent="استمع: من صاحب الصوت؟";q.textContent="👂";
+    gReplay=function(){animalSound(right)};
+  }else{
+    var a=1+Math.floor(Math.random()*5),b=1+Math.floor(Math.random()*5);
+    right=a+b;opts=mix([right,right+1,right-1]);label=function(x){return x};
+    hint.textContent="كم الناتج؟";q.textContent=a+" + "+b;
+    gReplay=function(){say("كم يساوي "+a+" زائد "+b+"؟","ar")};
+  }
+  gReplay();
+  var key=gk;
+  opts.forEach(function(o){
+    var bt=document.createElement("button");bt.textContent=label(o);
+    bt.onclick=function(){
+      if(o!==right){msg.textContent="حاول مرة أخرى 💪";bt.disabled=true;return}
+      Array.prototype.forEach.call(box.children,function(c){c.disabled=true});
+      msg.textContent="🎉 أحسنت!";addStar(1);gNum++;say("أحسنت","ar");
+      setTimeout(function(){
+        if(key!==gk)return;
+        if(gMode==="day"&&gNum>=5){finishDay();return}
+        question();
+      },1600);
+    };
+    box.appendChild(bt);
+  });
+}
+function today(){return new Date().toDateString()}
+function dayDone(){try{return localStorage.getItem("nk_day")===today()}catch(e){return false}}
+function finishDay(){
+  var first=!dayDone();
+  if(first){addStar(10);try{localStorage.setItem("nk_day",today())}catch(e){}}
+  document.getElementById("gmA").innerHTML="";
+  document.getElementById("gmQ").textContent="🏆";
+  document.getElementById("gmP").textContent="أنهيت تحدي اليوم!";
+  document.getElementById("gmF").textContent=first?"ربحت 10 نجوم إضافية ⭐":"عد غداً لنجوم جديدة";
+  gReplay=function(){say("أنهيت تحدي اليوم. أحسنت","ar")};gReplay();
+}
+function openGame(m,title){openSec("gm");gMode=m;gNum=0;document.getElementById("gmT").textContent=title;question()}
+document.getElementById("gMatch").onclick=function(){openGame("match","طابق الحرف")};
+document.getElementById("gSound").onclick=function(){openGame("sound","من صاحب الصوت؟")};
+document.getElementById("gDay").onclick=function(){openGame("day","تحدي اليوم")};
+document.getElementById("gmS").onclick=function(){gReplay()};
+document.getElementById("gmB").onclick=goHome;
 
 /* 7. إنجازاتي */
 function progRow(lbl,cur,tot){
@@ -641,17 +733,17 @@ function openAch(){
   openSec("ach");
   document.getElementById("aSt").textContent="⭐ "+S.stars+" نجمة";
   var badges=[
-    ["🔤","أبطال الحروف",S.ar.length>=5],
-    ["📖","قارئ القرآن",S.qr.length>=3],
-    ["🇬🇧","ABC Star",S.en.length>=5],
-    ["🔢","عبقري الحساب",S.mt>=5],
-    ["🐘","صديق الحيوانات",S.an.length>=4],
-    ["⭐","نجم لامع",S.stars>=25],
-    ["🏆","بطل التحدي",S.stars>=50],
-    ["👑","ملك نور كيدز",S.stars>=100]
+    ["أب","أبطال الحروف",S.ar.length>=5,"5 حروف"],
+    ["📖","قارئ القرآن",S.qr.length>=3,"3 سور"],
+    ["🇬🇧","ABC Star",S.en.length>=5,"5 letters"],
+    ["🔢","عبقري الحساب",S.mt>=5,"5 مسائل"],
+    ["🐘","صديق الحيوانات",S.an.length>=4,"4 حيوانات"],
+    ["⭐","نجم لامع",S.stars>=25,"25 نجمة"],
+    ["🏆","بطل التحدي",S.stars>=50,"50 نجمة"],
+    ["👑","ملك نور كيدز",S.stars>=100,"100 نجمة"]
   ];
   document.getElementById("aBg").innerHTML=badges.map(function(b){
-    return '<div class="bg'+(b[2]?'':' lock')+'"><b>'+b[0]+'</b>'+b[1]+'</div>';
+    return '<div class="bg'+(b[2]?'':' lock')+'"><b>'+b[0]+'</b>'+b[1]+'<br><small>'+b[3]+'</small></div>';
   }).join("");
   document.getElementById("aPr").innerHTML=
     progRow("الحروف العربية",S.ar.length,A.length)+
