@@ -1,4 +1,4 @@
-html_content = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -304,33 +304,48 @@ function online(t,lang,done){
 function say(t,lang){
   lang=lang||"ar";
   var plain=t.replace(/[\u064B-\u0652]/g,"");
-  note("");stopAudio();
-  var fell=false,started=false;
-  function fb(){
-    if(fell)return;fell=true;
-    try{speechSynthesis.cancel()}catch(e){}
-    nour.classList.remove("talk");
-    online(plain,lang,function(){
-      if(lang==="ar")note("تعذّر تشغيل الصوت. تأكد من الإنترنت.");
-      else{var e2=document.getElementById("en2");if(e2)e2.textContent="Audio unavailable. Check internet."}
-    });
+  note("");
+  var e2=document.getElementById("en2");
+  if(e2)e2.textContent="";
+  stopAudio();
+
+  if(!("speechSynthesis" in window)){
+    var msg=lang==="ar"?"الجهاز لا يدعم النطق الصوتي.":"Speech synthesis is not supported.";
+    if(lang==="ar")note(msg);else if(e2)e2.textContent=msg;
+    return;
   }
-  if(!("speechSynthesis" in window)){fb();return}
+
   try{
-    var vs=speechSynthesis.getVoices(),l=(lang==="en"?enV():arV());
-    if(vs.length&&!l.length){fb();return}
-    var v=l.length?l[vi%l.length]:null;
-    if(lang==="ar"){var vn=document.getElementById("vname");if(vn)vn.textContent=v?("الصوت: "+v.name):""}
-    var u=new SpeechSynthesisUtterance(t);
+    var voices=speechSynthesis.getVoices()||[];
+    var list=voices.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(lang)===0});
+    var v=list.length?list[vi%list.length]:null;
+
+    if(lang==="ar"){
+      var vn=document.getElementById("vname");
+      if(vn)vn.textContent=v?("الصوت: "+v.name):"لا يوجد صوت عربي مثبت في الجهاز";
+    }
+
+    var u=new SpeechSynthesisUtterance(lang==="ar"?plain:t);
     u.lang=v?v.lang:(lang==="en"?"en-US":"ar-SA");
-    if(v)u.voice=v;u.rate=.85;u.pitch=1.1;
-    u.onstart=function(){started=true;nour.classList.add("talk")};
+    if(v)u.voice=v;
+    u.rate=.85;u.pitch=1.1;
+
+    u.onstart=function(){nour.classList.add("talk")};
     u.onend=function(){nour.classList.remove("talk")};
-    u.onerror=function(){fb()};
+    u.onerror=function(ev){
+      nour.classList.remove("talk");
+      var err=ev&&ev.error?(" ("+ev.error+")"):"";
+      if(lang==="ar")note("تعذّر نطق الحرف"+err+". افتح «اختبار الصوت · v6» واضغط (2) صوت الهاتف.");
+      else if(e2)e2.textContent="English TTS error"+err+". Check device voices.";
+    };
+
     speechSynthesis.cancel();
-    setTimeout(function(){speechSynthesis.speak(u)},60);
-    setTimeout(function(){if(!started)fb()},2500);
-  }catch(e){fb()}
+    setTimeout(function(){speechSynthesis.speak(u)},80);
+  }catch(e){
+    nour.classList.remove("talk");
+    if(lang==="ar")note("تعذّر تشغيل النطق على هذا المتصفح.");
+    else if(e2)e2.textContent="Unable to speak in this browser.";
+  }
 }
 function cycleVoice(){
   var l=arV();
@@ -728,10 +743,4 @@ document.getElementById("d4").onclick=function(){
 };
 </script>
 </body>
-</html>'''
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Saved index.html successfully. Length:", len(html_content))
-
+</html>
